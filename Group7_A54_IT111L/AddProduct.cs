@@ -14,7 +14,7 @@ namespace Group7_A54_IT111L
         {
             //write data in text file
             string product;
-            product = code + "|" + item + "|" + description + "|" + price + "|" + quantity;
+            product = code + "|" + item + "|" + description + "|" + price + "|" + quantity + "|";
             
             //if text exists
             if (File.Exists("Product.txt"))

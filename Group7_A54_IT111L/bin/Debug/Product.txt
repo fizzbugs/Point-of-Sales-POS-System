@@ -1,0 +1,3 @@
+23432|A rich, soft Italian dairy product|1049|47|
+62345|Baseball Bat|Baseball bat|595|32|
+12032|Ariel|Detergent|420|74|
