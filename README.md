@@ -1,217 +1,167 @@
-# Point-of-Sales-POS-System
+# Point-of-Sales (POS) System
 
+A C# console-based Point-of-Sales and inventory management project developed from **Group 7 – A54 / IT111L**. The project demonstrates the basic use of the four pillars of Object-Oriented Programming (OOP): **Abstraction, Inheritance, Polymorphism, and Encapsulation**.
 
-### **README.md**: Banking Server System Project  
+The application includes user-related operations and basic product management. It uses local text files to store and retrieve application data.
 
----
+## Project Objectives
 
-# **Banking Server System**
+- Apply the four fundamental principles of Object-Oriented Programming in C#.
+- Practice organizing application features into classes and methods.
+- Implement basic user and product management operations.
+- Read from and write to text files for simple local data storage.
+- Use input validation to reduce invalid user entries.
 
-A robust and scalable banking server application built with **Node.js**, **Express.js**, and **MongoDB**. This project demonstrates backend best practices, secure user authentication, efficient database design, and modern caching techniques to ensure high performance.
+## Features
 
----
+The following features are indicated by the supplied `Program.cs` and class files:
 
-## **Features**
+| Feature | Description | Related file(s) |
+|---|---|---|
+| User login | Calls the login menu when the application starts. | `LoginUser.cs`, `Program.cs` |
+| Add user | Collects user details and appends them to `LogIn.txt`. | `AddUser.cs` |
+| Delete user | Calls the user-deletion operation from the main menu. | `DeleteUser.cs`, `Program.cs` |
+| Add product | Collects product information and writes a record to `Product.txt`. | `AddProduct.cs`, `Program.cs` |
+| View products | Reads product records from `Product.txt` and displays them in the console. | `ViewProduct.cs` |
+| Modify product | Finds a product by code and updates its record in `Product.txt`. | `ModifyProduct.cs` |
+| Input validation | Validates product codes, quantities, prices, and text input. | `Validation.cs` |
+| Purchase input | Contains a method for collecting and validating three product entries. | `PurchaseProduct.cs` |
 
-- **User Management**:
-  - User registration and secure login with password hashing.
-  - Profile management (update details, upload profile picture).
-  - Role-based access control for `admin` and `user`.
-  - Two-factor authentication and password reset capabilities.
+## The Four Pillars of OOP
 
-- **Account Management**:
-  - Create and manage multiple accounts (e.g., savings, current).
-  - Unique account numbers generation.
-  - Support for multiple currencies with balance tracking.
+### 1. Abstraction
 
-- **Transaction Management**:
-  - Deposit, withdrawal, and transfer functionalities.
-  - Transaction logging and history retrieval.
-  - Cancel pending transactions (where applicable).
+Abstraction is demonstrated through abstract classes that define methods for derived classes to implement.
 
-- **Security**:
-  - Route protection using middleware for authentication and authorization.
-  - User input validation using **Joi**.
-  - HTTP headers secured with **Helmet**.
-  - Prevent injection attacks using input sanitization and query validation.
+| Abstract class | Abstract method(s) | Derived implementation |
+|---|---|---|
+| `Add` | `ToTextFile(...)` | `AddProduct` |
+| `Data` | `Product()` | `ViewProduct` |
+| `AbstractValue` | `InputInt(...)`, `Price_Input(...)`, `InputString(...)` | `Validation` |
 
-- **Performance Optimization**:
-  - Caching frequently accessed data using **Redis**.
-  - Optimized queries with **indexed database models**.
+For example, `Add` declares the `ToTextFile()` method without defining how product data is written. The `AddProduct` class provides that implementation.
 
-- **Error Handling and Logging**:
-  - Centralized error handling for predictable and debuggable responses.
-  - Logging of errors and application info using **Winston**.
-  - Detailed logs for debugging and monitoring.
+### 2. Inheritance
 
----
+Inheritance allows a class to use and extend the contract defined by another class. The project uses these relationships:
 
-## **Technologies Used**
-
-- **Backend Framework**: Node.js, Express.js
-- **Database**: MongoDB (NoSQL)
-- **Caching**: Redis (In-memory data store)
-- **Authentication**: JSON Web Tokens (JWT)
-- **Validation**: Joi
-- **Error Handling**: Winston Logger
-- **Security**: Helmet, bcrypt
-- **Logging**: Winston Logger
-- **Testing**: Jest
-- **File Upload**:
-  - Secure file upload using **Multer**.
-  - Support for profile pictures and documents.
-  - File size and type validation.
-  - Cloud storage integration with **AWS S3** (Under Construction).
-  - Automatic image optimization and resizing (Under Construction).
-
----
-
-## **Project Structure**
-
-The project follows a **feature-based modular structure** to ensure scalability and maintainability.
-
-```
-banking-server-system/
-├── src/
-│   ├── controllers/        # Handles request logic for routes
-│   ├── models/             # Database schemas (User, Account, Transaction)
-│   ├── routes/             # Route definitions for features
-│   ├── middlewares/        # Middleware for authentication, error handling, etc.
-│   ├── services/           # Business logic for interacting with DB and other services
-│   ├── utils/              # Utility functions (e.g., token generation, validation helpers)
-│   ├── config/             # Configuration files for environment variables, Redis, etc.
-│   ├── logs/               # Winston log files
-│   └── app.js              # Application entry point
-│   └── views              # ejs files
-
-├── .env                    # Environment variables
-├── .gitignore              # Git ignore file
-├── ./upload              # Directory for uploaded files (e.g., profile pictures)
-              
-├── package.json            # Project dependencies
-├── README.md               # Documentation
+```csharp
+class AddProduct : Add
+class ViewProduct : Data
+class Validation : AbstractValue
 ```
 
+`AddProduct`, `ViewProduct`, and `Validation` inherit from their respective abstract base classes and provide implementations for the inherited abstract methods.
 
-## **Setup and Installation**
+### 3. Polymorphism
 
-1. **Clone the Repository**
+Polymorphism is demonstrated through method overriding. The derived classes implement abstract methods using the `override` keyword:
 
-   ```bash
-   git clone https://github.com/tgodmuna/banking-server-system.git
-   cd banking-server-system
-   ```
+- `AddProduct` overrides `ToTextFile()`.
+- `ViewProduct` overrides `Product()`.
+- `Validation` overrides `InputInt()`, `Price_Input()`, and `InputString()`.
 
-2. **Install Dependencies**
+This allows derived classes to provide behavior specific to their responsibilities while following the method contracts declared by their abstract base classes.
 
-   ```bash
-   npm install
-   ```
+### 4. Encapsulation
 
-3. **Set Up Environment Variables**
-   - Create a `.env` file in the root directory and configure the following variables:
+Encapsulation is shown in `Validation.cs` through the private field and property:
 
-     ```env
-     PORT=5000
-     DB_URI=mongodb://localhost:27017/banking
-     JWT_SECRET=your_jwt_secret
-     REDIS_HOST=localhost
-     REDIS_PORT=6379
-     ```
+```csharp
+private int inputInt;
+public string inputString { get; set; }
+```
 
-4. **Run the Application**
+The `inputInt` field can only be accessed directly within the `Validation` class. The `inputString` property uses `get` and `set` accessors to control how its value is read and assigned.
 
-   ```bash
-   npm start
-   ```
+The class also contains `public bool checkValue`, which is publicly accessible. Therefore, the example demonstrates basic encapsulation, although not every field in the class is restricted.
 
-5. **Access the API**
-   - Base URL: `http://localhost:5000/api`
+### Source file responsibilities
 
----
+| File | Responsibility |
+|---|---|
+| `Program.cs` | Creates the application classes, starts the login flow, displays the main menu, and directs menu selections to the corresponding operations. |
+| `AddUser.cs` | Collects user details, validates basic name and contact-number input, and appends the details to `LogIn.txt`. |
+| `AddProduct.cs` | Implements `Add.ToTextFile()` and writes product details to `Product.txt`. The abstract `Add` class is declared in this file. |
+| `ViewProduct.cs` | Implements `Data.Product()` to read and display product records. The abstract `Data` class is declared in this file. |
+| `ModifyProduct.cs` | Searches for a product code and rewrites the matching product record with updated details. |
+| `PurchaseProduct.cs` | Contains product-entry validation and a method that requests three product entries. |
+| `Validation.cs` | Implements the abstract input-validation methods declared by `AbstractValue`. The abstract `AbstractValue` class is declared in this file. |
+| `LoginUser.cs` | Referenced by `Program.cs` to start the login flow. |
+| `DeleteUser.cs` | Referenced by `Program.cs` for the delete-user menu option. |
+| `App.config` | Application configuration file. |
 
-## **Key API Endpoints**
+## Data Files
 
-### **Authentication**
+The application uses text files in its runtime working directory. The supplied project path for these files is:
 
-- `POST /api/auth/register`: Register a new user.
-- `POST /api/auth/login`: Login and retrieve a JWT token.
-- `POST /api/auth/logout`: Logout a user.
-- `POST /api/auth/resetPassword`: Request password reset.
-- `POST /api/auth/verifyOTP`: verify OTP.
-- `POST /api/auth/update-password`: reset password.
+```text
+Point-of-Sales-POS-System/Group7_A54_IT111L/bin/Debug/
+```
+
+The code uses relative file names such as `Product.txt` and `LogIn.txt`, so the actual location used at runtime depends on the application's working directory.
+
+| File | Purpose / format |
+|---|---|
+| `LogIn.txt` | User login records. In the supplied `AddUser.cs`, each record is written as `Username|Password|FirstName|LastName|Email|ContactNumber|`. |
+| `Menu.txt` | Contains the text displayed as the console application's main menu. `Program.cs` reads and prints this file. |
+| `Product.txt` | Stores product records using five fields: `ProductCode|ProductName|Description|Price|Quantity|`. |
+| `User.txt` | Listed as a project data file, but its usage and record format are not established by the supplied source code. |
+
+### Product record example
+
+The `AddProduct` and `ViewProduct` classes expect **five values** in each product record. For example:
+
+```text
+23432|Sample Product|A rich, soft Italian dairy product|1049|47|
+```
+
+The four-value example supplied with the project description does not include a separate product-name field; the example above follows the five-field structure used by the source code.
 
 
+## Technologies Used
 
-### **User Operations**
+- **Language:** C#
+- **Application type:** Console application
+- **Development environment shown:** Microsoft Visual Studio
+- **Data storage:** Local text files (`.txt`)
+- **Additional .NET namespace used:** `System.Windows.Forms` for message-box notifications
 
-- `GET /api/users/me`: Fetch logged-in user profile.
-- `PUT /api/users/me`: Update profile information.
-- `POST /api/users/me/upload-pic`: Upload a profile picture.
-- `GET /api/users/profilePic`: Fetch logged-in user profile pic.
+## Getting Started
 
+### Requirements
 
-### **Account Operations**
+- Windows
+- Microsoft Visual Studio or another compatible C# development environment
+- The .NET Framework or .NET runtime version targeted by the project configuration
 
-- `GET /api/user/view-me`: view profile.
-- `POST /api/user/update`: Update account details.
-- `POST /api/user/upoad`: upload profile.
-- `DELETE /api/accounts/:id`: Close an account.
+> The exact target framework was not included in the supplied code, so use the target specified in the project's `.csproj` file.
 
-### **Transaction Operations**
+### Run using Visual Studio
 
-- `POST /api/transactions/deposit`: Deposit money into an account.
-- `POST /api/transactions/withdraw`: Withdraw money from an account.
-- `POST /api/transactions/transfer`: Transfer funds between accounts.
-- `POST /api/transactions/account-details`: view account-details.
-- `GET /api/transactions/history/:id`: Fetch account transaction history.
+1. Clone or download this repository.
+2. Open the solution file in Visual Studio.
+3. Confirm that the project targets a compatible .NET version and that all required source files are included.
+4. Make sure `Menu.txt` is available in the application's runtime working directory.
+5. Ensure `Product.txt` exists before using the add-product or view-product functions. Add the required file with valid five-field records, or create an empty file if starting with no products.
+6. Build the project.
+7. Run the application.
 
----
+The application starts by calling `LoginUser.ShowMenu()`. After the login flow, `Program.cs` displays the main menu and processes the selected operation.
 
-## **Best Practices Implemented**
+## Main Menu
 
-1. **Folder Structure**:
-   - Organized by feature to make it easy to scale the codebase.
+The supplied `Program.cs` handles these selections:
 
-2. **Error Handling**:
-   - Centralized error handling middleware with categorized error responses.
+| Selection | Operation |
+|---:|---|
+| 1 | Add a user |
+| 2 | Delete a user |
+| 3 | Add a product |
+| 4 | View products |
+| 5 | Modify a product |
+| 6 | Exit the application |
 
-3. **Secure User Authentication**:
-   - Passwords are hashed using **bcrypt**.
-   - Tokens are securely generated and verified using **JWT**.
+## Project Scope
 
-4. **Caching for Speed**:
-   - Redis is used to cache frequently accessed data like user session info, reducing DB load.
-
-5. **Logging**:
-   - **Winston** for application-level logs (e.g., errors, warnings, info).
-   - Logs are stored in a file for debugging and monitoring purposes.
-
-6. **Database Design**:
-   - **Normalized structure**: Referencing is used to maintain relationships between users, accounts, and transactions.
-   - Proper indexing for faster query performance.
-
-7. **Middleware**:
-   - Used to authenticate requests, validate inputs, and manage errors consistently.
-
----
-
-## **Planned Enhancements**
-
-- Integrate payment gateways for external fund transfers.
-- Add support for recurring payments.
-- Implement advanced analytics for account summaries.
-
----
-
-## **Contributing**
-
-Contributions are welcome! Please fork the repository, create a branch, and submit a pull request.
-
----
-
-## **License**
-
-This project is licensed under the MIT License. See the LICENSE file for more details.
-
----
+This is an educational project intended to demonstrate introductory OOP concepts and basic file-based user and product operations. It is not presented as a production-ready point-of-sale platform. Before using it with real users or business data, authentication, credential storage, data validation, error handling, and file management would need further security and reliability improvements.
